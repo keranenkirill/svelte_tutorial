@@ -2,25 +2,53 @@
 	import Header from './Header.svelte';
 
 	let formState = $state({
-		name: '',
-		birthday: '',
+		answers: {},
 		step: 0,
 		error: ''
 	});
+
+	const QUESTIONS = [
+		{
+			question: 'What is your name',
+			id: 'name',
+			type: 'text'
+		},
+		{
+			question: 'Whats your birthday',
+			id: 'birthday',
+			type: 'date'
+		},
+		{
+			question: 'Whats your favorite color',
+			id: 'color',
+			type: 'color'
+		}
+	];
+
+	function nextStep(id) {
+		if (formState.answers[id]) {
+			formState.step += 1;
+			formState.error = '';
+		} else {
+			formState.error = 'Please fill out the form';
+		}
+	}
 </script>
 
-<Header name={formState.name}>
-	<p>Hello</p>
-
-	{#snippet secondChild(name)}
-		<p>Second Child</p>
-	{/snippet}
-</Header>
+<Header name={formState.answers.name} />
 
 <main>
-	<p>Step: {formState.step + 1}</p>
+	{#if formState.step >= QUESTIONS.length}
+		<p>Thank You!</p>
+	{:else}
+		<p>Step: {formState.step + 1}</p>
+	{/if}
 
-	{@render formStep({ question: 'What is your name', id: 'name', type: 'text' })}
+	{#each QUESTIONS as question, index (question.id)}
+		{#if formState.step === index}
+			{@render formStep(question)}
+		{/if}
+	{/each}
 
 	{#if formState.error}
 		<p class="error">{formState.error}</p>
@@ -31,8 +59,9 @@
 	<article>
 		<div>
 			<label for={id}>{question}</label>
-			<input {type} {id} bind:value={formState[id]} />
+			<input {type} {id} bind:value={formState.answers[id]} />
 		</div>
+		<button onclick={() => nextStep(id)}>Next</button>
 	</article>
 {/snippet}
 
