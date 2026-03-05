@@ -1,11 +1,7 @@
 <script lang="js">
-	let { name, fake_name = 'BRR' } = $props();
+	let { name } = $props();
 </script>
 
-<h1>Hello from {name}</h1>
-<h2>{name.replaceAll('K', 'X')}</h2>
-
-{fake_name}
-
-<style>
-</style>
+<div>
+	<h1>{name ? name : 'User'}'s Form'</h1>
+</div>
