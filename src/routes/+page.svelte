@@ -9,7 +9,13 @@
 	});
 </script>
 
-<Header name={formState.name} />
+<Header name={formState.name}>
+	<p>Hello</p>
+
+	{#snippet secondChild(name)}
+		<p>Second Child</p>
+	{/snippet}
+</Header>
 
 <main>
 	<p>Step: {formState.step + 1}</p>
