@@ -6,9 +6,12 @@
 	function toggle() {
 		status = status === 'OPEN' ? 'CLOSED' : 'OPEN';
 	}
+	let full_name = $derived(name + ' ' + 'Keranen');
 </script>
 
 <Header {name} />
+
+<h2>{full_name}</h2>
 
 <input type="text" bind:value={name} />
 
