@@ -33,6 +33,24 @@
 			formState.error = 'Please fill out the form';
 		}
 	}
+
+	$effect(() => {
+		console.log('on mounted');
+		return () => {
+			//when mounted or destroyed
+			//before effect re-runs
+			console.log('on mounted');
+		};
+	});
+
+	$effect(() => {
+		// will re-erun, when formState.step has changed
+		console.log('formState', formState.step);
+		return () => {
+			//before effect re-runs
+			console.log('before formState reruns', formState.step);
+		};
+	});
 </script>
 
 <Header name={formState.answers.name} />
