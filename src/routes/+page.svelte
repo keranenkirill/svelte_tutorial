@@ -7,6 +7,8 @@
 		error: ''
 	});
 
+	$inspect(formState.step);
+
 	const QUESTIONS = [
 		{
 			question: 'What is your name',
